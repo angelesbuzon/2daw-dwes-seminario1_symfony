@@ -51,5 +51,41 @@ use App\Repository\PostRepository; // Hay que importarlo para poder usarlo
         ]);
     }
 ```
+Diferencias entre findBy y findOneBy:
+1. **findBy()**
+
+Se utiliza cuando esperas obtener una colección (lista) de objetos.
+* Resultado: Siempre devuelve un array. Si no encuentra nada, devuelve un array vacío [].
+* Uso común: Listar todos los productos de una categoría, buscar usuarios activos, etc.
+* Argumentos adicionales: Permite ordenar los resultados, limitar la cantidad y definir un desplazamiento (offset).
+
+Ejemplo de sintaxis:
+```php
+
+// Busca todos los usuarios con el nombre 'Juan', ordenados por ID de forma descendente
+$usuarios = $repository->findBy(
+    ['nombre' => 'Juan'],   // Criterio
+    ['id' => 'DESC'],       // Orden (opcional)
+    10,                     // Límite (opcional)
+    0                       // Offset (opcional)
+);
+```
+
+2. **findOneBy()**
+
+Se utiliza cuando solo necesitas un único objeto.
+* Resultado: Devuelve una sola instancia de la entidad (el primer resultado que coincida) o null si no encuentra nada.
+* Uso común: Buscar un usuario por su correo electrónico, buscar un producto por su código único.
+* Comportamiento: Aunque existan varios registros que coincidan con el criterio, Doctrine solo recuperará el primero y detendrá la búsqueda.
+
+Ejemplo de sintaxis:
+```php
+// Busca el primer usuario que tenga este email
+$usuario = $repository->findOneBy(['email' => 'juan@example.com']);
+
+if (!$usuario) {
+    // Manejar el caso de que no exista
+}
+```
 
 
